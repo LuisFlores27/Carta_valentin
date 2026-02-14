@@ -1,0 +1,243 @@
+/* ----------------------------- */
+/* Fondo con corazones animados  */
+/* ----------------------------- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #f5e6d3, #fdf6f0);
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Corazones animados de fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 0, 100, 0.25) 15px, transparent 15px),
+        radial-gradient(circle, rgba(255, 0, 150, 0.15) 10px, transparent 10px);
+    background-size: 300px 300px, 180px 180px;
+    background-position: 0 0, 90px 90px;
+    pointer-events: none;
+    z-index: -1;
+    animation: moveHearts 30s linear infinite;
+}
+
+@keyframes moveHearts {
+    0% {
+        background-position: 0 0, 90px 90px;
+    }
+    50% {
+        background-position: 150px 50px, 270px 180px;
+    }
+    100% {
+        background-position: 0 0, 90px 90px;
+    }
+}
+
+/* ----------------------------- */
+/* Contenedor principal          */
+/* ----------------------------- */
+.container{
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+/* ----------------------------- */
+/* Frase arriba de la carta      */
+/* ----------------------------- */
+.frase-arriba {
+    position: fixed;  /* se mantiene en la parte superior */
+    top: 2vh;         /* separación desde el borde superior */
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;   /* más pequeño */
+    color: #000;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    z-index: 20; /* encima de todo */
+    transition: opacity 1s ease; /* para desvanecer */
+}
+
+/* Cuando se abra el sobre, se oculta la frase */
+.hide-frase {
+    opacity: 0;
+}
+
+/* ----------------------------- */
+/* Sobre                          */
+/* ----------------------------- */
+.envelope{
+    position: absolute;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 3/2; /* mantiene proporción */
+    background: linear-gradient(145deg, #e0ac6b, #c88c4a);
+    border-radius: 2vw;
+    cursor: default;
+    transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+    box-shadow: 
+        inset 0 -8px 15px rgba(0,0,0,0.15),
+        0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* Sello clickeable */
+.seal{
+    position: absolute;
+    width: 12%;
+    max-width: 70px;
+    height: auto;
+    aspect-ratio: 1/1;
+    background: #b33;
+    border-radius: 50%;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Tapa del sobre */
+.flap{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #c88c4a;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    pointer-events: none;
+}
+
+.open .flap{
+    transform: rotateX(180deg);
+}
+
+.fade-out{
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----------------------------- */
+/* Carta                          */
+/* ----------------------------- */
+.letter{
+    font-family: 'Playfair Display', serif;
+    position: absolute;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: linear-gradient(to bottom, #fffdf7, #f3eadc);
+    border: 6px double #b30000; /* borde rojo intenso */
+    padding: 5%;
+    border-radius: 12px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.25),
+        0 10px 20px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1s ease, transform 1s ease;
+    overflow-y: auto;
+}
+
+/* H2 */
+.letter h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 4vw, 36px); /* mínimo 24px, máximo 36px, escala con la pantalla */
+}
+
+
+.letter h2::after{
+    content: "";
+    display: block;
+    width: 80%;
+    max-width: 350px;
+    height: 2px;
+    background: #c88c4a;
+    margin: 10px auto 0;
+}
+
+/* Primera letra decorativa */
+.letra-inicial {
+    font-size: clamp(40px, 8vw, 70px);
+    font-weight: bold;
+    color: #000;
+    float: left;
+    margin-right: 10px;
+    line-height: 1;
+}
+
+
+.resto-texto {
+    display: block; 
+    margin-top: 30px;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.texto-carta{
+    line-height: 1.8;
+    font-size: 1rem;
+    white-space: pre-line; /* respeta saltos de línea */
+}
+
+.show-letter{
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Firma final */
+.firma {
+    font-weight: bold;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 28px);
+    font-family: 'Dancing Script', cursive;
+}
+
+
+/* ----------------------------- */
+/* Media Queries para móviles    */
+/* ----------------------------- */
+@media (max-width: 768px) {
+    .letter h2 {
+        font-size: 7vw;
+    }
+    .letra-inicial {
+        font-size: 12vw;
+    }
+    .firma {
+        font-size: 6vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        padding: 8%;
+    }
+    .letter h2 {
+        font-size: 8vw;
+    }
+    .letra-inicial {
+        font-size: 15vw;
+    }
+    .firma {
+        font-size: 7vw;
+    }
+}
